@@ -3,67 +3,105 @@ import HTML_icon from "../components/icons/Html_icon.astro";
 import CSS_icon from "../components/icons/Css_icon.astro";
 import JS_icon from "../components/icons/Js_icon.astro";
 import React_icon from "../components/icons/React_icon.astro";
+import ReactRouters_icon from "../components/icons/ReactRouters.astro";
+import Vitest_icon from "../components/icons/Vitest.astro";
+import Supabase_icon from "../components/icons/Supabase.astro";
 
-const {id} = Astro.props;
+const { id } = Astro.props;
 
 const proyects = [
     {
         title: "panel kanban",
-        description: "Panel de tareas estilo Kanban en el que puedes crear las columnas que tu quieras, utilizar drag and drop para mover las tareas entre columnas y guardar todo en el local storage.",
+        description:
+            "Panel de tareas estilo Kanban en el que puedes crear las columnas que tu quieras, utilizar drag and drop para mover las tareas entre columnas y guardar todo en el local storage.",
         url: "https://lista-tareas-drab.vercel.app/",
         image: "/images/panel_kanban.webp",
-        tecnologias: ["html", "css", "js"]
+        tecnologias: ["html", "css", "js"],
+    },
+    {
+        title: "sistema gestion cafeteria",
+        description:
+            "Sistema de gestión para cafeterías hecho con React y Supabase, que permite administrar el catálogo de productos mediante un CRUD completo, con búsqueda en tiempo real y filtros por categoría.",
+        url: "https://sistema-gestion-cafeteria.vercel.app/",
+        image: "/images/sistema_gestion_cafeteria.webp",
+        tecnologias: [
+            "html",
+            "css",
+            "react",
+            "react-router",
+            "vitest",
+            "supabase",
+        ],
     },
     {
         title: "buscador de extensiones",
-        description: "Buscador de extensiones hecho con React, renderiza un json, en el que puedes activar o desactivar las extensiones, borrarlas y filtrarlas según estén activas o no.",
+        description:
+            "Buscador de extensiones hecho con React, renderiza un json, en el que puedes activar o desactivar las extensiones, borrarlas y filtrarlas según estén activas o no.",
         url: "https://buscador-extensiones.vercel.app/",
         image: "/images/buscador_extensiones.webp",
-        tecnologias: ["html", "css", "react"]
+        tecnologias: ["html", "css", "react"],
     },
     {
         title: "landing page recortador de URLs",
-        description: "Landing page de un recortador de URLs, hecho con React, que permite acortar URLs de manera sencilla conectandose a una API externa.",
+        description:
+            "Landing page de un recortador de URLs, hecho con React, que permite acortar URLs de manera sencilla conectandose a una API externa.",
         url: "https://url-shortening-landing-page-chi.vercel.app/",
         image: "/images/landing_page.webp",
-        tecnologias: ["html", "css", "react"]
-    }          
+        tecnologias: ["html", "css", "react"],
+    },
 ];
 ---
 
 <section id={id} class="proyects">
     <h2>proyectos</h2>
     <div class="proyects-content">
-        {proyects.map((proyect) => (
-            <article class="proyect-item">
-                <hgroup>
-                    <h3>{proyect.title}</h3>
-                    <div class="proyect-skills">
-                        {proyect.tecnologias.map((tecnologia) => (
-                            <div class="tecnologia-icon">
-                                {tecnologia === "html" && <HTML_icon />}
-                                {tecnologia === "css" && <CSS_icon />}
-                                {tecnologia === "js" && <JS_icon />}
-                                {tecnologia === "react" && <React_icon />}
-                            </div>
-                        ))}
-                    </div>
-                </hgroup>
-                
-                <a href={proyect.url} target="_blank" rel="noopener noreferrer">
-                    <img src={proyect.image} alt={proyect.title} loading="lazy"/>
-                </a>
-                
-                <footer>
-                    <p>{proyect.description}</p>
-                </footer>
-            </article>
-        ))}
+        {
+            proyects.map((proyect) => (
+                <article class="proyect-item">
+                    <hgroup>
+                        <h3>{proyect.title}</h3>
+                        <div class="proyect-skills">
+                            {proyect.tecnologias.map((tecnologia) => (
+                                <div class="tecnologia-icon">
+                                    {tecnologia === "html" && <HTML_icon />}
+                                    {tecnologia === "css" && <CSS_icon />}
+                                    {tecnologia === "js" && <JS_icon />}
+                                    {tecnologia === "react" && <React_icon />}
+                                    {tecnologia === "react-router" && (
+                                        <ReactRouters_icon />
+                                    )}
+                                    {tecnologia === "vitest" && <Vitest_icon />}
+                                    {tecnologia === "supabase" && (
+                                        <Supabase_icon />
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </hgroup>
+
+                    <a
+                        href={proyect.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <img
+                            src={proyect.image}
+                            alt={proyect.title}
+                            loading="lazy"
+                        />
+                    </a>
+
+                    <footer>
+                        <p>{proyect.description}</p>
+                    </footer>
+                </article>
+            ))
+        }
     </div>
 </section>
 
 <style>
-    h2{
+    h2 {
         align-self: flex-end;
     }
 
@@ -78,10 +116,9 @@ const proyects = [
         gap: 1rem;
         flex-wrap: wrap;
 
-         @media (width <= 750px) {
+        @media (width <= 750px) {
             gap: 2rem;
             padding: 0.5rem 2rem;
-
         }
     }
 
@@ -94,7 +131,7 @@ const proyects = [
         height: 100%;
         gap: 0.5rem;
 
-         /* Solo aplicar hover en dispositivos que lo soportan correctamente */
+        /* Solo aplicar hover en dispositivos que lo soportan correctamente */
         @media (hover: hover) {
             &:hover {
                 flex: 1.2;
@@ -107,7 +144,6 @@ const proyects = [
 
         @media (width <= 750px) {
             flex: auto;
-
         }
 
         & hgroup {
@@ -130,14 +166,15 @@ const proyects = [
                     width: 50px;
                     height: 50px;
                     display: flex;
-                
+                }
             }
-        }
         }
 
         & img {
             width: 100%;
-            max-height: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            object-position: center;
         }
 
         & footer {
@@ -149,8 +186,6 @@ const proyects = [
                 text-wrap: balance;
                 text-transform: uppercase;
             }
-        
-            
         }
     }
 </style>
